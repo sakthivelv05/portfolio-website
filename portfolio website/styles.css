@@ -396,7 +396,7 @@ nav.scrolled {
    PROJECTS (ENHANCED CARDS & LINKS)
 ═══════════════════════════════════════════ */
 #projects { background:var(--bg2); }
-.projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:2rem; }
+.projects-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
 .project-card {
   background:var(--surface2); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   border:1px solid var(--border); border-radius:var(--radius);
@@ -439,7 +439,7 @@ nav.scrolled {
 }
 
 /* Action Links */
-.project-actions { display:flex; gap:0.75rem; }
+.project-actions { display:flex; gap:0.75rem; flex-wrap:wrap; }
 .project-btn {
   display:inline-flex; align-items:center; gap:0.4rem;
   padding:8px 16px; border-radius:100px;
@@ -581,7 +581,7 @@ footer {
 }
 
 @media(max-width:768px) {
-  .about-grid, .edu-grid, .skills-container, .contact-grid { grid-template-columns:1fr; }
+  .about-grid, .edu-grid, .projects-grid, .skills-container, .contact-grid { grid-template-columns:1fr; }
   .edu-right { padding-top:0; }
   section { padding:70px 0; }
   .hero-photo-wrap { width: 260px; height: 320px; }
@@ -653,6 +653,7 @@ button.contact-link {
 
 /* Accessible Focus States */
 .btn:focus-visible,
+.project-btn:focus-visible,
 .contact-link:focus-visible,
 .social-btn:focus-visible,
 .mob-link:focus-visible,
