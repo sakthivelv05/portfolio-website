@@ -59,7 +59,10 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="resume.pdf" download="resume.pdf" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem; border-radius: 100px;">📄 Resume</a>
+      <div class="nav-resume-group">
+        <button type="button" class="btn btn-primary nav-resume-btn view-resume-trigger" aria-label="View Resume PDF">👁️ <span class="nav-resume-label">View <span class="hide-xs">Resume</span></span></button>
+        <a href="resume.pdf" download="resume.pdf" class="btn btn-primary nav-resume-btn" aria-label="Download Resume PDF">📄 <span class="nav-resume-label">Resume</span></a>
+      </div>
       <button id="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle theme">☀️</button>
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
@@ -75,7 +78,10 @@
     <a href="#projects" class="mob-link">Projects</a>
     <a href="#skills" class="mob-link">Skills</a>
     <a href="#contact" class="mob-link">Contact</a>
-    <a href="resume.pdf" download="resume.pdf" class="mob-link" style="color:var(--accent3);">📄 Download Resume</a>
+    <div class="mob-resume-actions">
+      <button type="button" class="mob-link mob-link-btn view-resume-trigger" aria-label="View Resume PDF" style="color:var(--accent3);">👁️ View Resume</button>
+      <a href="resume.pdf" download="resume.pdf" class="mob-link" aria-label="Download Resume PDF" style="color:var(--accent3);">📄 Download Resume</a>
+    </div>
   </div>
 
   <!-- ═══════════════ HERO SECTION ═══════════════ -->
@@ -394,18 +400,31 @@
             </a>
             <!-- 3rd Icon Button: Download Resume -->
             <a href="resume.pdf" download="resume.pdf" class="social-btn" title="Download Resume (CV)" aria-label="Download Resume" style="color:var(--accent3); border-color:var(--accent3);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
             </a>
+            <!-- 4th Icon Button: View Resume -->
+            <button type="button" class="social-btn view-resume-trigger" title="View Resume (CV)" aria-label="View Resume" style="color:var(--accent3); border-color:var(--accent3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
           </div>
 
           <div class="contact-links">
-            <a href="resume.pdf" download="resume.pdf" class="contact-link" style="border-color:var(--accent3);">
-              <div class="contact-link-icon" style="background:linear-gradient(135deg,var(--accent3),#00b59c); color:#070d1f; font-weight:bold;">📄</div>
-              <div class="contact-link-info">
-                <small>Download Resume</small>
-                <span style="color:var(--accent3); font-weight:700;">resume.pdf 📥</span>
-              </div>
-            </a>
+            <div class="resume-actions-row">
+              <a href="resume.pdf" download="resume.pdf" class="contact-link" aria-label="Download Resume PDF" style="border-color:var(--accent3);">
+                <div class="contact-link-icon" style="background:linear-gradient(135deg,var(--accent3),#00b59c); color:#070d1f; font-weight:bold;">📄</div>
+                <div class="contact-link-info">
+                  <small>Download Resume</small>
+                  <span style="color:var(--accent3); font-weight:700;">resume.pdf 📥</span>
+                </div>
+              </a>
+              <button type="button" class="contact-link view-resume-trigger" aria-label="View Resume PDF" style="border-color:var(--accent3);">
+                <div class="contact-link-icon" style="background:linear-gradient(135deg,var(--accent3),#00b59c); color:#070d1f; font-weight:bold;">👁️</div>
+                <div class="contact-link-info">
+                  <small>View Resume</small>
+                  <span style="color:var(--accent3); font-weight:700;">Preview PDF ↗</span>
+                </div>
+              </button>
+            </div>
             <a href="tel:9345419405" class="contact-link">
               <div class="contact-link-icon">📞</div>
               <div class="contact-link-info">
@@ -487,6 +506,40 @@
 
   <!-- SCROLL TO TOP -->
   <button id="scroll-top" title="Back to top" aria-label="Scroll back to top">↑</button>
+
+  <!-- RESUME PREVIEW MODAL -->
+  <div id="resume-modal" class="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" aria-hidden="true">
+    <div class="resume-modal-dialog">
+      <div class="resume-modal-header">
+        <div class="resume-modal-title-wrap">
+          <span class="resume-modal-badge" aria-hidden="true">📄</span>
+          <h2 id="resume-modal-title" class="resume-modal-title">Resume — Sakthivel V</h2>
+        </div>
+        <div class="resume-modal-actions">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline resume-modal-btn" aria-label="Open Resume PDF in a new tab">↗ Open Tab</a>
+          <a href="resume.pdf" download="resume.pdf" class="btn btn-secondary resume-modal-btn" aria-label="Download Resume PDF">📥 Download</a>
+          <button type="button" id="resume-modal-close" class="resume-modal-close" aria-label="Close resume preview">✕</button>
+        </div>
+      </div>
+
+      <div class="resume-modal-body">
+        <iframe
+          id="resume-pdf-frame"
+          class="resume-modal-iframe"
+          data-src="resume.pdf#view=FitH"
+          title="Sakthivel V Resume PDF Viewer"
+        ></iframe>
+      </div>
+
+      <div class="resume-modal-footer">
+        <p class="resume-fallback-text">Can't display the PDF inline in your browser?</p>
+        <div class="resume-fallback-links">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-fallback-link" aria-label="Open Resume PDF in a new browser tab">Open in New Tab ↗</a>
+          <a href="resume.pdf" download="resume.pdf" class="resume-fallback-link accent" aria-label="Download Resume PDF file">Download resume.pdf 📥</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>

@@ -195,4 +195,79 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ── Resume PDF Preview Modal ──
+  const resumeModal = document.getElementById('resume-modal');
+  const resumeFrame = document.getElementById('resume-pdf-frame');
+  const resumeCloseBtn = document.getElementById('resume-modal-close');
+  const viewResumeBtns = document.querySelectorAll('.view-resume-trigger');
+  let lastFocusedEl = null;
+
+  function getModalFocusableEls() {
+    if (!resumeModal) return [];
+    return Array.from(
+      resumeModal.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')
+    );
+  }
+
+  function openResumeModal() {
+    if (!resumeModal) return;
+    lastFocusedEl = document.activeElement;
+    if (ham && mob) {
+      ham.classList.remove('open');
+      mob.classList.remove('open');
+    }
+    if (resumeFrame && !resumeFrame.getAttribute('src')) {
+      resumeFrame.setAttribute('src', resumeFrame.dataset.src || 'resume.pdf#view=FitH');
+    }
+    resumeModal.classList.add('open');
+    resumeModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (resumeCloseBtn) resumeCloseBtn.focus();
+  }
+
+  function closeResumeModal() {
+    if (!resumeModal || !resumeModal.classList.contains('open')) return;
+    resumeModal.classList.remove('open');
+    resumeModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+  }
+
+  viewResumeBtns.forEach(btn => {
+    btn.addEventListener('click', openResumeModal);
+  });
+
+  if (resumeCloseBtn) {
+    resumeCloseBtn.addEventListener('click', closeResumeModal);
+  }
+
+  if (resumeModal) {
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResumeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!resumeModal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        closeResumeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getModalFocusableEls();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 });
